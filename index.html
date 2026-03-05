@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IntelPlatform — Company & Executive Intelligence Research Tool" />
+  <title>IntelPlatform — Intelligence Research</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <div class="header__brand">
+        <div class="header__logo" aria-label="IntelPlatform">
+          <span class="logo-mark">MNY</span>
+        </div>
+        <div class="header__title">
+          <span class="header__name">Manomay Data Extractor Portal</span>
+          <span class="header__tagline">Leads Research</span>
+        </div>
+      </div>
+
+      <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        <button class="nav-btn nav-btn--active" data-module="company" aria-pressed="true">
+          <i data-lucide="building-2"></i>
+          <span>Company Intel</span>
+        </button>
+        <button class="nav-btn" data-module="executive" aria-pressed="false">
+          <i data-lucide="users"></i>
+          <span>Executive Search</span>
+        </button>
+      </nav>
+
+      <div class="header__actions">
+        <div class="status-pill" id="apiStatus" title="API Connection Status">
+          <span class="status-dot"></span>
+          <span class="status-text">Ready</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+
+    <!-- ==========================================
+         MODULE: COMPANY INTELLIGENCE
+    ========================================== -->
+    <section class="module" id="module-company" data-module="company">
+      <div class="module__header">
+        <div class="module__header-left">
+          <div class="module-icon">
+            <i data-lucide="building-2"></i>
+          </div>
+          <div>
+            <h1 class="module__title">Company Intelligence</h1>
+            <p class="module__subtitle">Deep research on company</p>
+          </div>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Search mode">
+          <button class="mode-tab mode-tab--active" role="tab" aria-selected="true"
+                  data-mode="single" data-target="company-single">
+            <i data-lucide="search"></i> Single Search
+          </button>
+          <button class="mode-tab" role="tab" aria-selected="false"
+                  data-mode="bulk" data-target="company-bulk">
+            <i data-lucide="layers"></i> Bulk Search
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPANY SINGLE -->
+      <div class="panel panel--active" id="company-single">
+        <div class="search-methods">
+          <p class="search-methods__label">Search by</p>
+          <div class="method-chips" role="group" aria-label="Search method">
+            <button class="method-chip method-chip--active" data-method="name" data-form="company-name-form">
+              Company Name
+            </button>
+            <button class="method-chip" data-method="website" data-form="company-website-form">
+              <i data-lucide="globe"></i> Website URL
+            </button>
+            <button class="method-chip" data-method="linkedin" data-form="company-linkedin-form">
+              <i data-lucide="linkedin"></i> LinkedIn URL
+            </button>
+          </div>
+        </div>
+
+        <form class="search-form search-form--active" id="company-name-form"
+              data-endpoint="/api/company/overview-single" novalidate>
+          <div class="form-grid form-grid--3">
+            <div class="field field--required">
+              <label class="field__label" for="cn-name">Company Name</label>
+              <div class="field__input-wrap">
+                <i data-lucide="building-2" class="field__icon"></i>
+                <input class="field__input" type="text" id="cn-name" name="company_name"
+                       placeholder="e.g. Manomay Innsurtech" required autocomplete="organization" />
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cn-territory">Territory</label>
+              <div class="field__input-wrap">
+                <i data-lucide="map-pin" class="field__icon"></i>
+                <input class="field__input" type="text" id="cn-territory" name="territory"
+                       placeholder="e.g. India, USA (optional)" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cn-website">Website URL</label>
+              <div class="field__input-wrap">
+                <i data-lucide="link" class="field__icon"></i>
+                <input class="field__input" type="url" id="cn-website" name="website_url"
+                       placeholder="https://www.company.com (optional)" />
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg">
+              <i data-lucide="search"></i>
+              <span>Run Intelligence Search</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+            <button type="reset" class="btn btn--ghost">
+              <i data-lucide="x"></i> Clear
+            </button>
+          </div>
+        </form>
+
+        <form class="search-form" id="company-website-form"
+              data-endpoint="/api/company/overview-by-website" novalidate>
+          <div class="form-grid form-grid--2">
+            <div class="field field--required">
+              <label class="field__label" for="cw-url">Company Website URL</label>
+              <div class="field__input-wrap">
+                <i data-lucide="globe" class="field__icon"></i>
+                <input class="field__input" type="url" id="cw-url" name="website_url"
+                       placeholder="https://www.company.com" required />
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cw-territory">Territory</label>
+              <div class="field__input-wrap">
+                <i data-lucide="map-pin" class="field__icon"></i>
+                <input class="field__input" type="text" id="cw-territory" name="territory"
+                       placeholder="e.g. India, USA (optional)" />
+              </div>
+            </div>
+          </div>
+          <div class="cost-badge">
+            <i data-lucide="zap"></i>
+            Cost-effective: Direct URL lookup skips name resolution step
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg">
+              <i data-lucide="globe"></i>
+              <span>Search by Website</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+            <button type="reset" class="btn btn--ghost">
+              <i data-lucide="x"></i> Clear
+            </button>
+          </div>
+        </form>
+
+        <form class="search-form" id="company-linkedin-form"
+              data-endpoint="/api/company/overview-by-linkedin" novalidate>
+          <div class="form-grid form-grid--2">
+            <div class="field field--required">
+              <label class="field__label" for="cl-url">Company LinkedIn URL</label>
+              <div class="field__input-wrap">
+                <i data-lucide="linkedin" class="field__icon"></i>
+                <input class="field__input" type="url" id="cl-url" name="linkedin_url"
+                       placeholder="https://www.linkedin.com/company/..." required />
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cl-territory">Territory</label>
+              <div class="field__input-wrap">
+                <i data-lucide="map-pin" class="field__icon"></i>
+                <input class="field__input" type="text" id="cl-territory" name="territory"
+                       placeholder="e.g. India, USA (optional)" />
+              </div>
+            </div>
+          </div>
+          <div class="cost-badge">
+            <i data-lucide="zap"></i>
+            Cost-effective: LinkedIn URL provides direct company identity match
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg">
+              <i data-lucide="linkedin"></i>
+              <span>Search by LinkedIn</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+            <button type="reset" class="btn btn--ghost">
+              <i data-lucide="x"></i> Clear
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- COMPANY BULK -->
+      <div class="panel" id="company-bulk">
+        <form class="search-form search-form--active" id="company-bulk-form"
+              data-endpoint="/api/company/overview-bulk" novalidate>
+          <div class="upload-zone" id="company-upload-zone" role="button"
+               tabindex="0" aria-label="Upload Excel file">
+            <div class="upload-zone__inner">
+              <div class="upload-zone__icon"><i data-lucide="file-spreadsheet"></i></div>
+              <p class="upload-zone__title">Drop your Excel file here</p>
+              <p class="upload-zone__sub">or click to browse — .xlsx files only</p>
+              <input type="file" id="company-bulk-file" name="file"
+                     accept=".xlsx" hidden aria-label="Upload Excel file" />
+              <button type="button" class="btn btn--outline btn--sm" id="company-browse-btn">
+                <i data-lucide="folder-open"></i> Browse Files
+              </button>
+            </div>
+            <div class="upload-zone__preview" id="company-file-preview" hidden>
+              <i data-lucide="file-check-2"></i>
+              <span class="upload-zone__filename"></span>
+              <button type="button" class="upload-zone__remove" aria-label="Remove file">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+          <div class="template-hint">
+            <i data-lucide="info"></i>
+            <span>Need the template?</span>
+            <button type="button" class="link-btn" id="download-company-template">
+              Download Excel template
+            </button>
+          </div>
+          <div class="columns-info">
+            <p class="columns-info__title">Required columns in your Excel file:</p>
+            <div class="column-tags">
+              <span class="column-tag column-tag--required">company_name <em>required</em></span>
+              <span class="column-tag">territory <em>optional</em></span>
+              <span class="column-tag">website_url <em>optional</em></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg" id="company-bulk-submit" disabled>
+              <i data-lucide="layers"></i>
+              <span>Run Bulk Search</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MODULE: EXECUTIVE SEARCH
+    ========================================== -->
+    <section class="module" id="module-executive" data-module="executive" hidden>
+      <div class="module__header">
+        <div class="module__header-left">
+          <div class="module-icon module-icon--executive">
+            <i data-lucide="users"></i>
+          </div>
+          <div>
+            <h1 class="module__title">Executive Search</h1>
+            <p class="module__subtitle">LinkedIn-powered executive intelligence &amp; profile research</p>
+          </div>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Search mode">
+          <button class="mode-tab mode-tab--active" role="tab" aria-selected="true"
+                  data-mode="single" data-target="exec-single">
+            <i data-lucide="search"></i> Single Search
+          </button>
+          <button class="mode-tab" role="tab" aria-selected="false"
+                  data-mode="bulk" data-target="exec-bulk">
+            <i data-lucide="layers"></i> Bulk Search
+          </button>
+        </div>
+      </div>
+
+      <!-- EXEC SINGLE -->
+      <div class="panel panel--active" id="exec-single">
+        <div class="search-methods">
+          <p class="search-methods__label">Search by</p>
+          <div class="method-chips" role="group" aria-label="Executive search method">
+            <button class="method-chip method-chip--active" data-method="name" data-form="exec-name-form">
+              Company Name
+            </button>
+            <button class="method-chip" data-method="linkedin" data-form="exec-linkedin-form">
+              <i data-lucide="linkedin"></i> LinkedIn URL
+            </button>
+          </div>
+        </div>
+
+        <form class="search-form search-form--active" id="exec-name-form"
+              data-endpoint="/api/executive/single-search" novalidate>
+          <div class="form-grid form-grid--2">
+            <div class="field field--required">
+              <label class="field__label" for="en-company">Company Name</label>
+              <div class="field__input-wrap">
+                <i data-lucide="building-2" class="field__icon"></i>
+                <input class="field__input" type="text" id="en-company" name="company_name"
+                       placeholder="e.g. ABC Technologies" required autocomplete="organization" />
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="en-territory">Territory</label>
+              <div class="field__input-wrap">
+                <i data-lucide="map-pin" class="field__icon"></i>
+                <input class="field__input" type="text" id="en-territory" name="territory"
+                       placeholder="e.g. India, USA (optional)" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="en-max">Max Executives</label>
+              <div class="field__input-wrap">
+                <i data-lucide="hash" class="field__icon"></i>
+                <input class="field__input" type="number" id="en-max" name="max_executives"
+                       placeholder="5" min="1" max="20" value="5" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="en-website">Company Website</label>
+              <div class="field__input-wrap">
+                <i data-lucide="globe" class="field__icon"></i>
+                <input class="field__input" type="url" id="en-website" name="website_url"
+                       placeholder="https://www.company.com (optional)" />
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg btn--executive">
+              <i data-lucide="search"></i>
+              <span>Search Executives</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+            <button type="reset" class="btn btn--ghost">
+              <i data-lucide="x"></i> Clear
+            </button>
+          </div>
+        </form>
+
+        <form class="search-form" id="exec-linkedin-form"
+              data-endpoint="/api/executive/search-by-linkedin" novalidate>
+          <div class="form-grid form-grid--1">
+            <div class="field field--required">
+              <label class="field__label" for="el-url">Executive LinkedIn URL</label>
+              <div class="field__input-wrap">
+                <i data-lucide="linkedin" class="field__icon"></i>
+                <input class="field__input" type="url" id="el-url" name="linkedin_url"
+                       placeholder="https://www.linkedin.com/in/executive-name" required />
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+          </div>
+          <div class="cost-badge">
+            <i data-lucide="zap"></i>
+            Most cost-effective: Direct LinkedIn URL provides exact profile match with no ambiguity
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg btn--executive">
+              <i data-lucide="linkedin"></i>
+              <span>Search by LinkedIn</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+            <button type="reset" class="btn btn--ghost">
+              <i data-lucide="x"></i> Clear
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- EXEC BULK -->
+      <div class="panel" id="exec-bulk">
+        <div class="search-methods" style="margin-bottom:var(--space-5)">
+          <p class="search-methods__label">Bulk by</p>
+          <div class="method-chips" role="group" aria-label="Bulk method">
+            <button class="method-chip method-chip--active" data-form="exec-bulk-form" data-method="excel">
+              <i data-lucide="file-spreadsheet"></i> Excel Upload
+            </button>
+            <button class="method-chip" data-form="exec-linkedin-bulk-form" data-method="linkedin-list">
+              <i data-lucide="linkedin"></i> LinkedIn URL List
+            </button>
+          </div>
+        </div>
+
+        <form class="search-form search-form--active" id="exec-bulk-form"
+              data-endpoint="/api/executive/bulk-search" novalidate>
+          <div class="upload-zone" id="exec-upload-zone" role="button"
+               tabindex="0" aria-label="Upload Excel file for bulk executive search">
+            <div class="upload-zone__inner">
+              <div class="upload-zone__icon"><i data-lucide="file-spreadsheet"></i></div>
+              <p class="upload-zone__title">Drop your Excel file here</p>
+              <p class="upload-zone__sub">or click to browse — .xlsx files only</p>
+              <input type="file" id="exec-bulk-file" name="file"
+                     accept=".xlsx" hidden aria-label="Upload Excel file" />
+              <button type="button" class="btn btn--outline btn--sm" id="exec-browse-btn">
+                <i data-lucide="folder-open"></i> Browse Files
+              </button>
+            </div>
+            <div class="upload-zone__preview" id="exec-file-preview" hidden>
+              <i data-lucide="file-check-2"></i>
+              <span class="upload-zone__filename"></span>
+              <button type="button" class="upload-zone__remove" aria-label="Remove file">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+          <div class="template-hint">
+            <i data-lucide="info"></i>
+            <span>Need the template?</span>
+            <button type="button" class="link-btn" id="download-exec-template">
+              Download Excel template
+            </button>
+          </div>
+          <div class="columns-info">
+            <p class="columns-info__title">Required columns in your Excel file:</p>
+            <div class="column-tags">
+              <span class="column-tag column-tag--required">company_name <em>required</em></span>
+              <span class="column-tag">territory <em>optional</em></span>
+              <span class="column-tag">website_url <em>optional</em></span>
+              <span class="column-tag">linkedin_url <em>optional — triggers direct profile lookup</em></span>
+              <span class="column-tag">max_executives <em>optional, default 5</em></span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg btn--executive"
+                    id="exec-bulk-submit" disabled>
+              <i data-lucide="layers"></i>
+              <span>Run Bulk Executive Search</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+          </div>
+        </form>
+
+        <form class="search-form" id="exec-linkedin-bulk-form"
+              data-endpoint="/api/executive/bulk-linkedin" novalidate>
+          <div class="cost-badge" style="margin-bottom:var(--space-5)">
+            <i data-lucide="zap"></i>
+            Most cost-effective: Direct LinkedIn URLs give exact profile matches — no ambiguity
+          </div>
+          <div class="field field--required" style="margin-bottom:var(--space-5)">
+            <label class="field__label" for="exec-linkedin-list">LinkedIn Profile URLs</label>
+            <div style="position:relative">
+              <textarea
+                class="field__input"
+                id="exec-linkedin-list"
+                name="linkedin_urls"
+                rows="8"
+                required
+                placeholder="Paste one LinkedIn URL per line:&#10;https://www.linkedin.com/in/jane-smith&#10;https://www.linkedin.com/in/raj-kumar&#10;https://www.linkedin.com/in/michael-chen"
+                style="padding-left:var(--space-4);resize:vertical;font-size:0.875rem;line-height:1.6"
+              ></textarea>
+            </div>
+            <span class="field__error" role="alert"></span>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:var(--space-2)">
+              Enter up to 50 LinkedIn profile URLs, one per line.
+            </p>
+          </div>
+          <div class="columns-info" style="margin-bottom:var(--space-5)">
+            <p class="columns-info__title">Accepted URL formats:</p>
+            <div class="column-tags">
+              <span class="column-tag">linkedin.com/in/username</span>
+              <span class="column-tag">linkedin.com/in/username/</span>
+              <span class="column-tag">www.linkedin.com/in/...</span>
+              <span class="column-tag">https://linkedin.com/in/...</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--lg btn--executive">
+              <i data-lucide="linkedin"></i>
+              <span>Search LinkedIn URLs</span>
+              <div class="btn-loader" aria-hidden="true"></div>
+            </button>
+            <button type="reset" class="btn btn--ghost">
+              <i data-lucide="x"></i> Clear
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RESULTS PANEL -->
+    <section class="results-section" id="results-section" hidden aria-live="polite" aria-atomic="false">
+      <div class="results-header">
+        <div class="results-header__left">
+          <h2 class="results-title" id="results-title">Results</h2>
+          <span class="results-count" id="results-count"></span>
+        </div>
+        <div class="results-header__actions">
+          <button class="btn btn--outline btn--sm" id="export-results" hidden>
+            <i data-lucide="download"></i> Export
+          </button>
+          <button class="btn btn--ghost btn--sm" id="close-results">
+            <i data-lucide="x"></i> Close
+          </button>
+        </div>
+      </div>
+      <div class="results-body" id="results-body"></div>
+    </section>
+
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="loading-overlay" id="loading-overlay" hidden aria-hidden="true">
+    <div class="loading-overlay__box">
+      <div class="spinner spinner--lg"></div>
+      <p class="loading-overlay__msg" id="loading-msg">Processing your request...</p>
+      <p class="loading-overlay__sub" id="loading-overlay-sub">
+        This may take several minutes &mdash; do not close this tab
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters: config → utils → api → templates → ui → app) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
